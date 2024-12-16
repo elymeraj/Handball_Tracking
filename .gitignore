@@ -1,0 +1,40 @@
+# Ignorer les fichiers sensibles et certificats
+lib/python3.12/site-packages/certifi/cacert.pem
+*.pem
+lib/**/*.pem
+training/.venv/**/*.pem
+
+# Ignorer les fichiers système spécifiques à macOS
+.DS_Store
+
+# Ignorer les environnements virtuels
+bin/
+lib/
+share/
+pyvenv.cfg
+
+# Ignorer les fichiers de modèles
+*.pt
+*.h5
+models/*
+
+# Exceptions pour inclure certains modèles spécifiques
+!models/best.pt
+!models/best_ball_fin_53.pt
+!models/best_keypoints.pt
+
+# Ignorer les vidéos générées
+*.avi
+*.mp4
+
+# Ignorer les dossiers spécifiques
+__pycache__/
+data/
+runs/
+output_videos/
+
+# Ignorer les fichiers compressés
+*.zip
+*.tar
+*.tar.gz
+

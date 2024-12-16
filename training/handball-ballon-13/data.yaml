@@ -1,0 +1,12 @@
+names:
+- ballon
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: handball-ballon
+  url: https://universe.roboflow.com/handballdetection/handball-ballon/dataset/13
+  version: 13
+  workspace: handballdetection
+test: ../test/images
+train: ../train/images
+val: ../valid/images
