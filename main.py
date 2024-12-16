@@ -21,8 +21,6 @@ def main():
         stub_path="stubs/tracks.pkl"
     )
 
-    tracks["ball"] = tracker.interpolate_ball_positions(tracks["ball"])
-
     annotated_frames = tracker.draw_annotations(video_frames, tracks)
 
     output_path = "output_videos/output_video.avi"
@@ -32,4 +30,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
