@@ -1,0 +1,14 @@
+names:
+- Goalkeeper
+- Player
+- Referee
+nc: 3
+roboflow:
+  license: CC BY 4.0
+  project: handball_player_detection
+  url: https://universe.roboflow.com/project-k1mun/handball_player_detection/dataset/2
+  version: 2
+  workspace: project-k1mun
+test: ../test/images
+train: Handball_Player_Detection-2/train/images
+val: Handball_Player_Detection-2/valid/images
