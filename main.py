@@ -18,7 +18,7 @@ def main():
 
     annotated_frames = tracker.draw_annotations(video_frames, tracks)
 
-    output_path = "output_videos/output_video_kal.avi"
+    output_path = "output_videos/output_video_kal_v2.avi"
     save_video(annotated_frames, output_path)
 
     print("video sauvegardee dans :", output_path)
