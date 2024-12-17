@@ -1,70 +1,97 @@
-# Projet Handball Tracking
+# Handball Tracking
+**Travaillé par :**
+`Eldis YMERAJ` et `Redwan OMARI`
+---
 
-## Description
-Le projet **Handball Tracking** vise à détecter et suivre des objets dans des vidéos de handball. Les objets ciblés sont les **joueurs**, les **gardiens**, les **arbitres** et le **ballon**. Pour cela, nous avons utilisé plusieurs modèles **YOLO** et intégré des techniques avancées de suivi, comme **ByteTrack**, le **filtre de Kalman**, et une **interpolation limitée**, pour garantir une détection et un suivi robustes, même dans des situations complexes comme des passes rapides ou des occultations.
+## Prérequis
+- **Python 3.8+** doit être installé sur votre machine.
+- Un environnement virtuel est recommandé pour isoler les dépendances.
+- Les librairies nécessaires sont listées dans le fichier `requirements.txt`.
 
 ---
 
-## Structure du Projet
+## 1. Cloner le Projet
 
-### 1. **Fichier `main.py`**
-Le fichier principal de notre projet. Il orchestre l'ensemble du processus :
-- Chargement des modèles YOLO distincts pour :
-  - Les joueurs, gardiens et arbitres.
-  - Le ballon.
-- Lecture des frames à partir de la vidéo d'entrée.
-- Initialisation des trackers :
-  - Un tracker général pour les joueurs, gardiens et arbitres.
-  - Un tracker spécifique pour le ballon.
-- Gestion des détections et suivi dans les frames.
-- Annoter les frames avec des formes visuelles :
-  - Ellipses pour les joueurs, gardiens et arbitres.
-  - Un triangle pour représenter le ballon.
-- Sauvegarde de la vidéo annotée dans un fichier de sortie.
+Clonez le projet depuis le dépôt GitLab avec l'une des commandes suivantes :
 
----
-
-### 2. **Fichier `tracker.py`**
-Ce fichier gère le suivi des joueurs, gardiens et arbitres à l'aide de ByteTrack.  
-
-#### **Fonctions principales :**
-- **`detect_frames`** : Effectue les détections pour un lot de frames en utilisant un modèle YOLO.
-- **`get_object_tracks`** :
-  - Traite les détections pour les joueurs, gardiens et arbitres.
-  - Associe les objets détectés entre les frames en attribuant des IDs cohérents grâce à ByteTrack.
-- **`draw_annotations`** : Ajoute des annotations visuelles pour identifier clairement chaque objet dans la vidéo.
+**Option SSH :**
+```bash
+git clone git@git.unicaen.fr:ymeraj241/handball_tracking.git
+```
+**Option HTTPS :**
+```bash
+git clone https://git.unicaen.fr/ymeraj241/handball_tracking.git
+```
+Accédez au répertoire cloné :
+```bash
+cd handball_tracking
+```
 
 ---
 
-### 3. **Fichier `ball_track.py`**
-Ce fichier est dédié au suivi du ballon et combine plusieurs techniques pour assurer un suivi fluide et précis :
-- **ByteTrack** :
-  - Associe les détections du ballon entre les frames, en gérant les changements rapides de position.
-- **Filtre de Kalman** :
-  - Lisse les trajectoires pour réduire le bruit des détections YOLO.
-  - Prédit la position du ballon lorsqu'il n'est pas détecté, par exemple en cas d'occultation ou de passes rapides.
-- **Interpolation limitée** :
-  - Comble les petites lacunes dans les détections (1 à 2 frames manquées) pour garantir une continuité visuelle.
+## 2. Installer les Librairies Requises
+Toutes les dépendances nécessaires sont listées dans requirements.txt. Vous pouvez les installer avec :
 
-Ce fichier est conçu spécifiquement pour traiter les mouvements rapides et imprévisibles du ballon.
+Sous environnement virtuel (recommandé) :
+```bash
+python3 -m venv venv
+source venv/bin/activate  # Sous Linux/macOS
+venv\Scripts\activate    # Sous Windows
+pip install -r requirements.txt
+```
+Installation directe sans environnement virtuel :
+```bash
+pip install -r requirements.txt
+```
+**Remarque :** Si vous avez plusieurs versions de Python, utilisez python3 et pip3.
+
+---
+## 3. Exécution du Projet
+
+Une fois les librairies installées, vous pouvez lancer le projet avec la commande suivante :
+```bash
+python main.py
+```
+ou
+```bash
+python3 main.py
+```
+**Le rsultat d'exécutionsera sauvegardé dans le dossier output_videos**
+
+### Vidéo de Sortie
+Par défaut, la vidéo annotée sera sauvegardée sous le nom output_video.avi.
+Vous pouvez changer le nom ou la vidéo d'entrée directement dans le fichier main.py.
 
 ---
 
-### 4. **Fichiers de Utils**
-#### **Fichier `utils/video_utils.py`**
-Contient des outils pour gérer les vidéos :
-- **`read_video`** : Charge les frames d'une vidéo.
-- **`save_video`** : Sauvegarde une liste de frames dans une vidéo annotée.
+## 4. Choisir une Vidéo d'Entrée
+Les vidéos d'entrée sont stockées dans le dossier input_videos. Vous trouverez à l'intérieur des exemples comme :
 
-#### **Fichier `utils/bbox_utils.py`**
-Fournit des fonctions pour manipuler les boîtes englobantes :
-- **`get_center_of_bbox`** : Calcule le centre d'une boîte englobante.
-- **`get_bbox_width`** : Retourne la largeur d'une boîte englobante.
-- **`get_foot_position`** : Calcule la position des pieds pour des annotations précises.
+video1.mp4
+video2.mp4
+video3_sh.mp4
+
+Pour utiliser une autre vidéo comme entrée :
+
+Ouvrez le fichier `main.py`.
+Modifiez la ligne correspondante à la vidéo d'entrée, par exemple :
+```bash
+input_video = "input_videos/video1.avi"
+```
+Sauvegardez et relancez le script.
+
 
 ---
 
-### 5. **Dossier `stubs`**
-Ce dossier contient les fichiers de sauvegarde (fichiers "stub") permettant de réutiliser les détections et trajectoires précédemment calculées. Cela évite de recalculer les détections pour chaque exécution, ce qui accélère le développement et les tests.
+## La commande complete
+```bash
+# Cloner le projet
+git clone https://git.unicaen.fr/ymeraj241/handball_tracking.git
+cd handball_tracking
 
----
+# Installer les librairies
+pip install -r requirements.txt
+
+# Exécuter le projet
+python main.py
+```
