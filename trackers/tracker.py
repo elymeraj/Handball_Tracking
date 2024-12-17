@@ -21,7 +21,7 @@ class Tracker:
     
     def interpolate_ball_positions(self, ball_positions):
         """
-        Interpole les positions manquantes du ballon pour une trajectoire fluide.
+        interpole les positions manquantes du ballon
         
         Args:
             ball_positions (list): Liste des positions du ballon pour chaque frame.
