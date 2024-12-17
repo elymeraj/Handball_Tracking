@@ -245,7 +245,8 @@ import pickle
 import os
 from utils import get_center_of_bbox, get_bbox_width
 import cv2
-import pandas as pd
+from .ball_track import BallTracker  # Import du nouveau fichier pour le ballon
+
 
 class Tracker:
     
@@ -253,7 +254,7 @@ class Tracker:
         """
         initialise les modeles YOLO pour les joueurs et ballon
         """
-        print("Chargement des modèles YOLO...")
+        print("chargement des modeles YOLO en cours...")
         self.player_model = YOLO(player_model_path)  
         self.ball_model = YOLO(ball_model_path)  
         self.tracker = sv.ByteTrack() 
@@ -286,7 +287,7 @@ class Tracker:
         """
         detections = []
         for i in range(0, len(frames), batch_size):
-            print(f"Traitement batch {i // batch_size + 1}")
+            print(f"traitement batch {i // batch_size + 1}")
             detections_batch = model.predict(frames[i:i+batch_size], conf=0.6)
             detections.extend(detections_batch)
         return detections
@@ -300,16 +301,12 @@ class Tracker:
                 tracks = pickle.load(f)
             return tracks
 
-        print("Détection des joueurs, gardiens et arbitres...")
+        print("Détection des joueurs et gardiens...")
         player_detections = self.detect_frames(frames, self.player_model)
-
-        print("Détection du ballon...")
-        ball_detections = self.detect_frames(frames, self.ball_model)
 
         tracks = {
             "players": [{} for _ in frames],
             "goalkeepers": [{} for _ in frames],
-            "referees": [{} for _ in frames],
             "ball": [{} for _ in frames],
         }
 
@@ -319,7 +316,6 @@ class Tracker:
             cls_names_inv = {v: k for k, v in cls_names.items()}
 
             player_supervision = sv.Detections.from_ultralytics(player_detection)
-            ball_supervision = sv.Detections.from_ultralytics(ball_detection)
 
             detection_with_tracks = self.tracker.update_with_detections(player_supervision)
 
@@ -332,8 +328,6 @@ class Tracker:
                     tracks["players"][frame_num][track_id] = {"bbox": bbox}
                 elif class_id == cls_names_inv["Goalkeeper"]:  
                     tracks["goalkeepers"][frame_num][track_id] = {"bbox": bbox}
-                elif class_id == cls_names_inv["Referee"]:  
-                    tracks["referees"][frame_num][track_id] = {"bbox": bbox}
 
             # ballon 
             for detection in ball_supervision:
