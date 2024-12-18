@@ -46,7 +46,7 @@ def save_video(output_video_frames, output_video_path):
         if frame.shape[:2] != (height, width):
             raise ValueError(f"Les dimensions des frames ne correspondent, erreur frame {i}.")
 
-    fourcc = cv2.VideoWriter_fourcc(*'XVID')  # Codec vidéo
+    fourcc = cv2.VideoWriter_fourcc(*'XVID') 
     out = cv2.VideoWriter(output_video_path, fourcc, 24, (width, height))
 
     for frame in output_video_frames:
