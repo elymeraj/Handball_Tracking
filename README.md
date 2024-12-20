@@ -7,7 +7,7 @@
 
 ## 1. Structure du Projet
 
-Voici la structure du projet et une description des principaux dossiers et fichiers :
+La structure du projet :
 
 - **Presentation_handball.pdf** : Présentation du projet.
 - **README.md** : Documentation du projet.
@@ -19,7 +19,7 @@ Voici la structure du projet et une description des principaux dossiers et fichi
 - **output_videos/** : Contient les vidéos annotées en sortie.
   - `output_video.avi` : Vidéo annotée avec interpolation uniquement.
   - `output_video_kal.avi` : Vidéo annotée avec filtre de Kalman.
-  - `output_video_kal_v2.avi` : Vidéo annotée avec une version améliorée du filtre de Kalman.
+  - `output_video_kal_v2.avi` : Vidéo annotée avec  filtre de Kalman.
   - `output_interpolation.avi` : Vidéo annotée en utilisant uniquement l'interpolation.
 - **models/** : Contient les modèles YOLO pré-entraînés.
   - `best.pt` : Modèle pour détecter les joueurs, gardiens, et arbitres.
