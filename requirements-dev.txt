@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==8.4.2
+nbclient==0.10.4
+nbformat==5.11.1
+ipykernel==6.31.0
+jupyterlab==4.6.3
