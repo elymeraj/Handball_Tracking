@@ -28,3 +28,44 @@ output_videos/
 *.tar
 *.tar.gz
 
+# Local environments, credentials and generated analysis.
+.venv*/
+venv/
+**/.venv/
+include/
+.env
+.env.*
+!.env.example
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.egg-info/
+*.pyc
+*.cache
+tmp/
+outputs/
+stubs/
+reports/figures/
+reports/evaluation/
+reports/executed_notebooks/
+reports/logs/
+
+# Local Roboflow exports are reproducible from the versioned dataset links.
+training/**/train/
+training/**/valid/
+training/**/test/
+training/Handball_Player_Detection-2/Handball_Player_Detection-2/
+training/handball-ballon-13/handball-ballon-13/
+training/handball-pitch-points-6/handball-pitch-points-6/
+
+# Keep extra source clips and reference frames local.
+input_videos/*.mp4
+!input_videos/video2.mp4
+input_videos/*.avi
+input_videos/*.mov
+input_videos/*.mkv
+input_videos/*.webm
+input_videos/*.jpg
+input_videos/*.jpeg
+input_videos/*.png
