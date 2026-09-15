@@ -1,0 +1,52 @@
+{
+  "model": "court",
+  "split": "test",
+  "image_size": 640,
+  "images": 58,
+  "checkpoint_sha256": "a483b3748cad388b5916d0ded37081cdc9f3d8963bf4e744e628f27a07b9830e",
+  "metrics": {
+    "metrics/precision(B)": 1.0,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9754841687415403,
+    "metrics/precision(P)": 0.9655172413793104,
+    "metrics/recall(P)": 0.9655172413793104,
+    "metrics/mAP50(P)": 0.9709317733990147,
+    "metrics/mAP50-95(P)": 0.5162117344981185,
+    "fitness": 1.5391194902555945
+  },
+  "per_class_box_metrics": [
+    {
+      "class_id": 0,
+      "class_name": "pitch",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50_95": 0.9754841687415403
+    }
+  ],
+  "confusion_matrix": [
+    [
+      58.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "speed_ms": {
+    "preprocess": 9.343611782994765,
+    "inference": 7973.255276679993,
+    "loss": 0.008435084902007004,
+    "postprocess": 10.363891206938645
+  },
+  "wall_seconds": 506.39921682200657,
+  "environment": {
+    "python": "3.12.6",
+    "torch": "2.2.2",
+    "ultralytics": "8.3.49",
+    "device": "cpu"
+  },
+  "provenance": "newly_computed_on_local_official_split"
+}

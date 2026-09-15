@@ -1,0 +1,139 @@
+[
+  {
+    "path": "models/best.pt",
+    "bytes": 136723955,
+    "sha256": "b7ac7461481486434532d6d7abfccfe65386e72ca6ec6b6db505ecbae4267cbc",
+    "status": "loaded",
+    "task": "detect",
+    "classes": {
+      "0": "Goalkeeper",
+      "1": "Player",
+      "2": "Referee"
+    },
+    "architecture": "yolov8x.pt",
+    "parameters": 68126457,
+    "keypoint_shape": null,
+    "training": {
+      "model": "yolov8x.pt",
+      "data": "/content/datasets/Handball_Player_Detection-2/data.yaml",
+      "imgsz": 640,
+      "epochs": 50,
+      "batch": 6,
+      "fliplr": 0.5
+    },
+    "checkpoint_training_metrics": {
+      "metrics/precision(B)": 0.95342,
+      "metrics/recall(B)": 0.93257,
+      "metrics/mAP50(B)": 0.97054,
+      "metrics/mAP50-95(B)": 0.5497,
+      "val/box_loss": 1.58555,
+      "val/cls_loss": 0.57457,
+      "val/dfl_loss": 1.53855,
+      "fitness": 0.59179
+    },
+    "inference_verified": true,
+    "sample_boxes": 13,
+    "sample_image_size": [
+      1080,
+      1920
+    ],
+    "speed_ms": {
+      "preprocess": 17.030000686645508,
+      "inference": 1983.6640357971191,
+      "postprocess": 13.311147689819336
+    }
+  },
+  {
+    "path": "models/best_ball_fin_53.pt",
+    "bytes": 136716531,
+    "sha256": "9a278255240a5bdd49a3e669420533de77c5a7ba049a1cd8bec52b492fc81d05",
+    "status": "loaded",
+    "task": "detect",
+    "classes": {
+      "0": "ballon"
+    },
+    "architecture": "yolov8x.pt",
+    "parameters": 68124531,
+    "keypoint_shape": null,
+    "training": {
+      "model": "yolov8x.pt",
+      "data": "/content/datasets/handball-ballon-13/data.yaml",
+      "imgsz": 800,
+      "epochs": 100,
+      "batch": 16,
+      "fliplr": 0.5
+    },
+    "checkpoint_training_metrics": {
+      "metrics/precision(B)": 0.69246,
+      "metrics/recall(B)": 0.59504,
+      "metrics/mAP50(B)": 0.62398,
+      "metrics/mAP50-95(B)": 0.2533,
+      "val/box_loss": 2.08315,
+      "val/cls_loss": 1.74488,
+      "val/dfl_loss": 0.97087,
+      "fitness": 0.29037
+    },
+    "inference_verified": true,
+    "sample_boxes": 0,
+    "sample_image_size": [
+      1080,
+      1920
+    ],
+    "speed_ms": {
+      "preprocess": 3.749847412109375,
+      "inference": 2859.761953353882,
+      "postprocess": 1.6820430755615234
+    }
+  },
+  {
+    "path": "models/best_keypoints.pt",
+    "bytes": 140699617,
+    "sha256": "a483b3748cad388b5916d0ded37081cdc9f3d8963bf4e744e628f27a07b9830e",
+    "status": "loaded",
+    "task": "pose",
+    "classes": {
+      "0": "pitch"
+    },
+    "architecture": "yolov8x-pose.yaml",
+    "parameters": 70093560,
+    "keypoint_shape": [
+      37,
+      3
+    ],
+    "training": {
+      "model": "yolov8x-pose.pt",
+      "data": "/content/datasets/handball-pitch-points-6/data.yaml",
+      "imgsz": 640,
+      "epochs": 150,
+      "batch": 16,
+      "fliplr": 0.5
+    },
+    "checkpoint_training_metrics": {
+      "metrics/precision(B)": 0.99928,
+      "metrics/recall(B)": 1.0,
+      "metrics/mAP50(B)": 0.995,
+      "metrics/mAP50-95(B)": 0.97787,
+      "metrics/precision(P)": 0.97816,
+      "metrics/recall(P)": 0.96552,
+      "metrics/mAP50(P)": 0.98089,
+      "metrics/mAP50-95(P)": 0.46234,
+      "val/box_loss": 0.31366,
+      "val/pose_loss": 3.12926,
+      "val/kobj_loss": 0.55054,
+      "val/cls_loss": 0.20603,
+      "val/dfl_loss": 0.60446,
+      "fitness": 1.49378
+    },
+    "inference_verified": true,
+    "sample_boxes": 1,
+    "sample_image_size": [
+      1080,
+      1920
+    ],
+    "speed_ms": {
+      "preprocess": 1.7650127410888672,
+      "inference": 1866.084098815918,
+      "postprocess": 4.731893539428711
+    }
+  }
+]

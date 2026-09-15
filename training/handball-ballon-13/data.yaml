@@ -1,3 +1,4 @@
+# Maintained scripts resolve these nested export paths to absolute paths.
 names:
 - ballon
 nc: 1
@@ -7,6 +8,6 @@ roboflow:
   url: https://universe.roboflow.com/handballdetection/handball-ballon/dataset/13
   version: 13
   workspace: handballdetection
-test: ../test/images
-train: ../train/images
-val: ../valid/images
+test: handball-ballon-13/test/images
+train: handball-ballon-13/train/images
+val: handball-ballon-13/valid/images

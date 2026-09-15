@@ -1,0 +1,48 @@
+{
+  "model": "ball",
+  "split": "test",
+  "image_size": 800,
+  "images": 120,
+  "checkpoint_sha256": "9a278255240a5bdd49a3e669420533de77c5a7ba049a1cd8bec52b492fc81d05",
+  "metrics": {
+    "metrics/precision(B)": 0.8114268912222121,
+    "metrics/recall(B)": 0.5,
+    "metrics/mAP50(B)": 0.5813589703985088,
+    "metrics/mAP50-95(B)": 0.24084984044735988,
+    "fitness": 0.2749007534424748
+  },
+  "per_class_box_metrics": [
+    {
+      "class_id": 0,
+      "class_name": "ballon",
+      "precision": 0.8114268912222121,
+      "recall": 0.5,
+      "mAP50": 0.5813589703985088,
+      "mAP50_95": 0.24084984044735988
+    }
+  ],
+  "confusion_matrix": [
+    [
+      59.0,
+      5.0
+    ],
+    [
+      55.0,
+      0.0
+    ]
+  ],
+  "speed_ms": {
+    "preprocess": 10.15926996866862,
+    "inference": 8059.799665212631,
+    "loss": 0.004988908767700195,
+    "postprocess": 8.103905121485393
+  },
+  "wall_seconds": 1010.6806515600038,
+  "environment": {
+    "python": "3.12.6",
+    "torch": "2.2.2",
+    "ultralytics": "8.3.49",
+    "device": "cpu"
+  },
+  "provenance": "newly_computed_on_local_official_split"
+}

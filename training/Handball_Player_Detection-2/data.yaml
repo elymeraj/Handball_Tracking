@@ -1,3 +1,4 @@
+# Maintained scripts resolve these nested export paths to absolute paths.
 names:
 - Goalkeeper
 - Player
@@ -9,6 +10,6 @@ roboflow:
   url: https://universe.roboflow.com/project-k1mun/handball_player_detection/dataset/2
   version: 2
   workspace: project-k1mun
-test: ../test/images
+test: Handball_Player_Detection-2/test/images
 train: Handball_Player_Detection-2/train/images
 val: Handball_Player_Detection-2/valid/images

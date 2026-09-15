@@ -1,0 +1,205 @@
+{
+  "people": {
+    "local_export_committed": false,
+    "audit_provenance": "scanned_complete_export_before_publication_cleanup",
+    "yaml": "training/Handball_Player_Detection-2/data.yaml",
+    "names": [
+      "Goalkeeper",
+      "Player",
+      "Referee"
+    ],
+    "roboflow": {
+      "license": "CC BY 4.0",
+      "project": "handball_player_detection",
+      "url": "https://universe.roboflow.com/project-k1mun/handball_player_detection/dataset/2",
+      "version": 2,
+      "workspace": "project-k1mun"
+    },
+    "splits": {
+      "train": {
+        "images": 852,
+        "sizes": {
+          "640x640": 852
+        },
+        "instances": {
+          "2": 1089,
+          "1": 8394,
+          "0": 828
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 3,
+        "visibility": {}
+      },
+      "val": {
+        "images": 112,
+        "sizes": {
+          "640x640": 112
+        },
+        "instances": {
+          "1": 1088,
+          "2": 134,
+          "0": 97
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 0,
+        "visibility": {}
+      },
+      "test": {
+        "images": 102,
+        "sizes": {
+          "640x640": 102
+        },
+        "instances": {
+          "1": 1037,
+          "0": 93,
+          "2": 128
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 1,
+        "visibility": {}
+      }
+    },
+    "exact_image_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "ball": {
+    "local_export_committed": false,
+    "audit_provenance": "scanned_complete_export_before_publication_cleanup",
+    "yaml": "training/handball-ballon-13/data.yaml",
+    "names": [
+      "ballon"
+    ],
+    "roboflow": {
+      "license": "CC BY 4.0",
+      "project": "handball-ballon",
+      "url": "https://universe.roboflow.com/handballdetection/handball-ballon/dataset/13",
+      "version": 13,
+      "workspace": "handballdetection"
+    },
+    "splits": {
+      "train": {
+        "images": 972,
+        "sizes": {
+          "800x450": 972
+        },
+        "instances": {
+          "0": 953
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 19,
+        "visibility": {}
+      },
+      "val": {
+        "images": 121,
+        "sizes": {
+          "800x450": 121
+        },
+        "instances": {
+          "0": 121
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 0,
+        "visibility": {}
+      },
+      "test": {
+        "images": 120,
+        "sizes": {
+          "800x450": 120
+        },
+        "instances": {
+          "0": 114
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 6,
+        "visibility": {}
+      }
+    },
+    "exact_image_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "court": {
+    "local_export_committed": false,
+    "audit_provenance": "scanned_complete_export_before_publication_cleanup",
+    "yaml": "training/handball-pitch-points-6/data.yaml",
+    "names": [
+      "pitch"
+    ],
+    "roboflow": {
+      "license": "CC BY 4.0",
+      "project": "handball-pitch-points",
+      "url": "https://universe.roboflow.com/handball-mn0d6/handball-pitch-points/dataset/6",
+      "version": 6,
+      "workspace": "handball-mn0d6"
+    },
+    "splits": {
+      "train": {
+        "images": 462,
+        "sizes": {
+          "640x640": 462
+        },
+        "instances": {
+          "0": 462
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 0,
+        "visibility": {
+          "2": 5354,
+          "0": 10718,
+          "1": 1022
+        }
+      },
+      "val": {
+        "images": 58,
+        "sizes": {
+          "640x640": 58
+        },
+        "instances": {
+          "0": 58
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 0,
+        "visibility": {
+          "0": 1347,
+          "2": 682,
+          "1": 117
+        }
+      },
+      "test": {
+        "images": 58,
+        "sizes": {
+          "640x640": 58
+        },
+        "instances": {
+          "0": 58
+        },
+        "missing_labels": [],
+        "invalid_labels": [],
+        "empty_labels": 0,
+        "visibility": {
+          "0": 1354,
+          "2": 676,
+          "1": 116
+        }
+      }
+    },
+    "exact_image_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  }
+}
