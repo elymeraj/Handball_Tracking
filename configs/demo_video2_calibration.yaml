@@ -1,0 +1,43 @@
+# Explicit approximate manual bootstrap for video2 frame 0. See docs/CALIBRATION.md.
+video: input_videos/video2.mp4
+frame: 0
+image_size:
+- 1920
+- 1080
+points:
+- image:
+  - 1102
+  - 366
+  court:
+  - 40
+  - 0
+- image:
+  - 1817
+  - 786
+  court:
+  - 40
+  - 17.5
+- image:
+  - 913
+  - 389
+  court:
+  - 37.04196
+  - 0
+- image:
+  - 1141
+  - 602
+  court:
+  - 36
+  - 10
+- image:
+  - 893
+  - 617
+  court:
+  - 33
+  - 9.5
+- image:
+  - 924
+  - 647
+  court:
+  - 33
+  - 10.5

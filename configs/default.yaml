@@ -1,0 +1,64 @@
+runtime:
+  device: cpu
+  threads: 4
+  batch_size: 1
+models:
+  people:
+    path: models/best.pt
+    confidence: 0.15
+    image_size: 640
+  ball:
+    path: models/best_ball_fin_53.pt
+    confidence: 0.15
+    image_size: 800
+  court:
+    path: models/best_keypoints.pt
+    confidence: 0.25
+    image_size: 640
+  nms_iou: 0.5
+tracking:
+  activation_threshold: 0.35
+  lost_buffer_frames: 30
+  matching_threshold: 0.8
+  ball_gate_diagonal_fraction: 0.08
+  ball_max_gap_seconds: 0.16
+calibration:
+  landmarks: configs/court_landmarks.yaml
+  keypoint_confidence: 0.5
+  ransac_pixels: 10.0
+  max_rmse_pixels: 8.0
+  min_inliers: 6
+  min_inlier_ratio: 0.55
+  min_image_area_fraction: 0.005
+  max_age_frames: 2
+  scene_cut_threshold: 0.20
+  max_jump_pixels: 90
+court:
+  length: 40.0
+  width: 20.0
+  goal_width: 3.0
+possession:
+  distance_metres: 2.0
+  confirmation_seconds: 0.16
+  release_seconds: 0.20
+  switch_margin_metres: 0.5
+  max_ball_speed_mps: 12.0
+events:
+  cooldown_seconds: 2.0
+  shot_speed_mps: 8.0
+  shot_max_distance_metres: 15.0
+  save_window_seconds: 1.0
+  foul_candidates: false
+teams:
+  enabled: false
+  # Optional BGR torso reference colours; referees and goalkeepers are excluded.
+  reference_bgr: [[220, 100, 30], [40, 40, 210]]
+  max_color_distance: 75.0
+visualization:
+  panel_width: 640
+  output_source_width: 1280
+  court_overlay: true
+  camera_fov: true
+  landmarks: false
+  trail_seconds: 2.0
+  codec: mp4v

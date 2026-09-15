@@ -1,0 +1,43 @@
+# Actual YOLO label order in handball-pitch-points v6, verified against labels.
+# Origin: far-left court corner in the canonical diagram. Units: metres.
+# IDs 11-14 mark centre-circle/logo edges, which vary between venues: excluded.
+# Arc transition points are approximate annotations and may be RANSAC outliers.
+# This order is DIFFERENT from the old keypoints_handball.json diagram list.
+landmarks:
+  0: {name: left_far_corner, xy: [0, 0]}
+  1: {name: left_area_far_goal_line, xy: [0, 2.5]}
+  2: {name: left_far_post_ground, xy: [0, 8.5]}
+  3: {name: left_near_post_ground, xy: [0, 11.5]}
+  4: {name: left_area_near_goal_line, xy: [0, 17.5]}
+  5: {name: left_near_corner, xy: [0, 20]}
+  6: {name: left_free_throw_near_sideline, xy: [2.95804, 20]}
+  7: {name: left_free_throw_far_sideline, xy: [2.95804, 0]}
+  8: {name: halfway_far_sideline, xy: [20, 0]}
+  9: {name: court_center, xy: [20, 10]}
+  10: {name: halfway_near_sideline, xy: [20, 20]}
+  11: {name: center_mark_left, xy: [18.5, 10], use: false}
+  12: {name: center_mark_far, xy: [20, 8.5], use: false}
+  13: {name: center_mark_right, xy: [21.5, 10], use: false}
+  14: {name: center_mark_near, xy: [20, 11.5], use: false}
+  15: {name: left_goalkeeper_mark, xy: [4, 10]}
+  16: {name: left_area_near_transition, xy: [6, 11.5]}
+  17: {name: left_area_far_transition, xy: [6, 8.5]}
+  18: {name: left_penalty_near_endpoint, xy: [7, 10.5]}
+  19: {name: left_penalty_far_endpoint, xy: [7, 9.5]}
+  20: {name: left_free_throw_near_transition, xy: [9, 11.5]}
+  21: {name: left_free_throw_far_transition, xy: [9, 8.5]}
+  22: {name: right_far_corner, xy: [40, 0]}
+  23: {name: right_area_far_goal_line, xy: [40, 2.5]}
+  24: {name: right_far_post_ground, xy: [40, 8.5]}
+  25: {name: right_near_post_ground, xy: [40, 11.5]}
+  26: {name: right_area_near_goal_line, xy: [40, 17.5]}
+  27: {name: right_near_corner, xy: [40, 20]}
+  28: {name: right_free_throw_near_sideline, xy: [37.04196, 20]}
+  29: {name: right_free_throw_far_sideline, xy: [37.04196, 0]}
+  30: {name: right_area_far_transition, xy: [34, 8.5]}
+  31: {name: right_area_near_transition, xy: [34, 11.5]}
+  32: {name: right_goalkeeper_mark, xy: [36, 10]}
+  33: {name: right_penalty_near_endpoint, xy: [33, 10.5]}
+  34: {name: right_penalty_far_endpoint, xy: [33, 9.5]}
+  35: {name: right_free_throw_far_transition, xy: [31, 8.5]}
+  36: {name: right_free_throw_near_transition, xy: [31, 11.5]}
